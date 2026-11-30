@@ -44,6 +44,13 @@
     },
     {
       "category": "queue",
+      "id": "pr205-monitor",
+      "label": "#205 — chore(deps): Bump org.postgresql:postgresql from 42.7.14 to 42.7.15 in /backend",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
       "id": "pr204-monitor",
       "label": "#204 — chore(deps): Bump org.flywaydb:flyway-database-postgresql from 13.10.0 to 13.13.0 in /backend",
       "detail": "CI com falha — requer investigação antes de mesclar.",
@@ -134,5 +141,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-11-30T05:23:52Z"
+  "updatedAt": "2026-11-30T11:58:40Z"
 }
