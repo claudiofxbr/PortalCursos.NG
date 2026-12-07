@@ -44,6 +44,20 @@
     },
     {
       "category": "queue",
+      "id": "pr207-monitor",
+      "label": "#207 — chore(deps): Bump maven from 3.9.11-eclipse-temurin-21 to 3.10.0-eclipse-temurin-27 in /backend",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
+      "id": "pr206-monitor",
+      "label": "#206 — chore(deps): Bump node from 24-alpine to 25-alpine in /frontend",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
       "id": "pr205-monitor",
       "label": "#205 — chore(deps): Bump org.postgresql:postgresql from 42.7.14 to 42.7.15 in /backend",
       "detail": "CI com falha — requer investigação antes de mesclar.",
@@ -141,5 +155,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-07T05:26:51Z"
+  "updatedAt": "2026-12-07T11:57:40Z"
 }
