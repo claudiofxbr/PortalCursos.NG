@@ -44,6 +44,13 @@
     },
     {
       "category": "queue",
+      "id": "pr208-monitor",
+      "label": "#208 — chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /frontend",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
       "id": "pr207-monitor",
       "label": "#207 — chore(deps): Bump maven from 3.9.11-eclipse-temurin-21 to 3.10.0-eclipse-temurin-27 in /backend",
       "detail": "CI com falha — requer investigação antes de mesclar.",
@@ -155,5 +162,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-09T19:45:31Z"
+  "updatedAt": "2026-12-10T03:23:10Z"
 }
