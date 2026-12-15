@@ -45,8 +45,8 @@
     {
       "category": "queue",
       "id": "pr209-monitor",
-      "label": "#209 — fix(frontend): apk upgrade completo no runner (Trivy HIGH Alpine)",
-      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "label": "#209 — fix(trivy): apk upgrade completo (frontend e backend) + follow-redirects 1.16.3",
+      "detail": "CI ok.",
       "status": "queued"
     },
     {
@@ -169,5 +169,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-15T17:59:36Z"
+  "updatedAt": "2026-12-15T18:27:29Z"
 }
