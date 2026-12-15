@@ -44,6 +44,13 @@
     },
     {
       "category": "queue",
+      "id": "pr209-monitor",
+      "label": "#209 — fix(frontend): apk upgrade completo no runner (Trivy HIGH Alpine)",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
       "id": "pr208-monitor",
       "label": "#208 — chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /frontend",
       "detail": "CI com falha — requer investigação antes de mesclar.",
@@ -162,5 +169,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-14T23:59:59Z"
+  "updatedAt": "2026-12-15T17:59:36Z"
 }
