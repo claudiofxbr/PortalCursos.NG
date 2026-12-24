@@ -44,6 +44,13 @@
     },
     {
       "category": "queue",
+      "id": "pr214-monitor",
+      "label": "#214 — chore(deps): Bump axios from 1.20.0 to 1.22.0 in /frontend",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
       "id": "pr213-monitor",
       "label": "#213 — docs: Torre geral (PortalCursos.NG + CVFacil.NG) e Torre exclusiva do PortalCursos.NG",
       "detail": "CI com falha — requer investigação antes de mesclar.",
@@ -60,13 +67,6 @@
       "category": "queue",
       "id": "pr211-monitor",
       "label": "#211 — chore(deps): Bump vite from 8.3.5 to 8.4.4 in /frontend",
-      "detail": "CI com falha — requer investigação antes de mesclar.",
-      "status": "queued"
-    },
-    {
-      "category": "queue",
-      "id": "pr210-monitor",
-      "label": "#210 — docs: Torre de Controle passa a incluir somente processos do PortalCursos.NG",
       "detail": "CI com falha — requer investigação antes de mesclar.",
       "status": "queued"
     },
@@ -190,5 +190,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-24T10:54:14Z"
+  "updatedAt": "2026-12-24T11:44:57Z"
 }
