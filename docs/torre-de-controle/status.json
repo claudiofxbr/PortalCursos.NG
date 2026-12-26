@@ -46,7 +46,7 @@
       "category": "queue",
       "id": "pr215-monitor",
       "label": "#215 — chore(deps-dev): Bump semver from 7.8.0 to 7.8.6 in /frontend",
-      "detail": "CI ok.",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
       "status": "queued"
     },
     {
@@ -190,5 +190,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-26T14:43:33Z"
+  "updatedAt": "2026-12-26T14:43:52Z"
 }
