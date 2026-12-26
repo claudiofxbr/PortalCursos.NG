@@ -81,7 +81,7 @@
       "category": "queue",
       "id": "pr208-monitor",
       "label": "#208 — chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /frontend",
-      "detail": "CI ok.",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
       "status": "queued"
     },
     {
@@ -190,5 +190,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-26T14:43:52Z"
+  "updatedAt": "2026-12-26T14:44:14Z"
 }
