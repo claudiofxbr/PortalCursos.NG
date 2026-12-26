@@ -74,7 +74,7 @@
       "category": "queue",
       "id": "pr211-monitor",
       "label": "#211 — chore(deps): Bump vite from 8.3.5 to 8.4.6 in /frontend",
-      "detail": "CI ok.",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
       "status": "queued"
     },
     {
@@ -190,5 +190,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-26T14:44:14Z"
+  "updatedAt": "2026-12-26T14:44:32Z"
 }
