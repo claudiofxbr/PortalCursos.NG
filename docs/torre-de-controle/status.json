@@ -67,14 +67,14 @@
       "category": "queue",
       "id": "pr212-monitor",
       "label": "#212 — chore(deps): Bump maven from 3.9.11-eclipse-temurin-21 to 3.10.2-eclipse-temurin-27 in /backend",
-      "detail": "CI ok.",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
       "status": "queued"
     },
     {
       "category": "queue",
       "id": "pr211-monitor",
       "label": "#211 — chore(deps): Bump vite from 8.3.5 to 8.4.6 in /frontend",
-      "detail": "sem checks reportados ainda.",
+      "detail": "CI ok.",
       "status": "queued"
     },
     {
@@ -88,7 +88,7 @@
       "category": "queue",
       "id": "pr206-monitor",
       "label": "#206 — chore(deps): Bump node from 24-alpine to 26-alpine in /frontend",
-      "detail": "CI ok.",
+      "detail": "CI com falha — requer investigação antes de mesclar.",
       "status": "queued"
     },
     {
@@ -190,5 +190,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2026-12-26T14:41:42Z"
+  "updatedAt": "2026-12-26T14:43:19Z"
 }
