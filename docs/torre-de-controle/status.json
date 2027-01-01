@@ -25,8 +25,8 @@
       "category": "auto",
       "id": "auto-cicd-portalcursosng",
       "label": "CI/CD PortalCursos.NG",
-      "detail": "último run em main: failure (commit b79bd90)",
-      "status": "failed"
+      "detail": "último run em main: success (commit b79bd90)",
+      "status": "active"
     },
     {
       "category": "auto",
@@ -162,5 +162,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-01T15:24:08Z"
+  "updatedAt": "2027-01-01T16:15:02Z"
 }
