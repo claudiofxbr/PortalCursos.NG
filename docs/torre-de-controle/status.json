@@ -44,6 +44,13 @@
     },
     {
       "category": "queue",
+      "id": "pr216-monitor",
+      "label": "#216 — fix(frontend): atualiza dependencias npm com CVE critical/high",
+      "detail": "CI ok.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
       "id": "pr215-monitor",
       "label": "#215 — chore(deps-dev): Bump semver from 7.8.0 to 7.8.6 in /frontend",
       "detail": "CI com falha — requer investigação antes de mesclar.",
@@ -190,5 +197,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-01T14:15:05Z"
+  "updatedAt": "2027-01-01T15:03:15Z"
 }
