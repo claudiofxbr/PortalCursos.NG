@@ -130,7 +130,10 @@ const SELECT_STYLE = {
 };
 
 export default function UsersManagementPage() {
-    const { user: currentUser } = useAuth();
+    const { user: currentUser, logout } = useAuth();
+    // Após trocar a própria senha, o backend encerra a sessão: mostra confirmação fixa na tela
+    // (não um banner que some ao cair no login) e só sai ao clicar em "entrar".
+    const [selfPasswordChanged, setSelfPasswordChanged] = useState(false);
     const [users, setUsers] = useState<User[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
@@ -343,8 +346,13 @@ export default function UsersManagementPage() {
                 newPassword: passwordForm.newPassword,
                 reason: passwordForm.reason.trim(),
             });
+            const propria = passwordTarget.username === currentUser?.username;
             closePasswordModal();
-            setSuccess('🔐 Senha alterada. As sessões do usuário foram encerradas.');
+            if (propria) {
+                setSelfPasswordChanged(true);
+            } else {
+                setSuccess('🔐 Senha alterada. As sessões do usuário foram encerradas.');
+            }
         } catch (eCaught: unknown) {
             const err = asHttpError(eCaught);
             setPasswordError(err?.response?.data?.message || 'Não foi possível alterar a senha. Tente novamente.');
@@ -583,6 +591,23 @@ export default function UsersManagementPage() {
                                 >{submitting ? 'ALTERANDO...' : 'CONFIRMAR'}</button>
                             </div>
                         </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Confirmação de troca da própria senha */}
+            {selfPasswordChanged && (
+                <div style={MODAL_OVERLAY}>
+                    <div role="dialog" aria-modal="true" style={{ ...GLASS_SECTION, width: '90%', maxWidth: '420px', background: '#080808' }}>
+                        <h2 style={{ fontSize: '1.4rem', fontWeight: 900, marginBottom: '1rem' }}>SENHA ALTERADA</h2>
+                        <p style={{ opacity: 0.8, fontSize: '0.9rem', marginBottom: '1.5rem', lineHeight: 1.5 }}>
+                            Sua senha foi alterada com sucesso. Por segurança, sua sessão foi encerrada.
+                            Entre novamente usando a senha nova.
+                        </p>
+                        <button
+                            onClick={() => logout()}
+                            style={{ ...MODAL_BTN, width: '100%', padding: '0.9rem', fontSize: '0.85rem', background: 'var(--secondary-color)', color: '#000', fontWeight: 900 }}
+                        >ENTRAR COM A NOVA SENHA</button>
                     </div>
                 </div>
             )}
