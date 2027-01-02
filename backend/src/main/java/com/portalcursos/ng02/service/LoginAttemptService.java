@@ -24,7 +24,9 @@ public class LoginAttemptService {
     private static final Logger logger = LoggerFactory.getLogger(LoginAttemptService.class);
 
     private static final int MAX_ATTEMPTS = 5;
-    private static final int BLOCK_MINUTES = 15;
+    // Padrão de produção: 900 s (15 min). Ambientes de teste podem reduzir via APP_LOGIN_BLOCK_SECONDS.
+    @org.springframework.beans.factory.annotation.Value("${app.security.login-block-seconds:900}")
+    private int blockSeconds;
 
     private final LoginAttemptRepository loginAttemptRepository;
 
@@ -111,7 +113,7 @@ public class LoginAttemptService {
         logger.warn("[SECURITY] Falha de login para IP: {}. Tentativa: {}/{}", ip, record.getAttempts(), MAX_ATTEMPTS);
 
         if (record.getAttempts() >= MAX_ATTEMPTS && record.getBlockedUntil() == null) {
-            Instant unblockAt = Instant.now().plus(BLOCK_MINUTES, ChronoUnit.MINUTES);
+            Instant unblockAt = Instant.now().plus(blockSeconds, ChronoUnit.SECONDS);
             record.setBlockedUntil(unblockAt);
             logger.error("[SECURITY] IP BLOQUEADO por força bruta: {}. Desbloqueio em: {}", ip, unblockAt);
         }
