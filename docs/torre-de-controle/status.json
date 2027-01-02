@@ -18,14 +18,14 @@
       "category": "auto",
       "id": "auto-auto-update-pr-branches",
       "label": "Auto-update PR branches",
-      "detail": "último run em main: success (commit 59a9ce3)",
+      "detail": "último run em main: success (commit 69edab1)",
       "status": "active"
     },
     {
       "category": "auto",
       "id": "auto-cicd-portalcursosng",
       "label": "CI/CD PortalCursos.NG",
-      "detail": "último run em main: success (commit 59a9ce3)",
+      "detail": "último run em main: success (commit 69edab1)",
       "status": "active"
     },
     {
@@ -41,13 +41,6 @@
       "label": "Dependabot",
       "detail": "checagem semanal (maven, npm) — não é um workflow do Actions, sem execução/conclusion para acompanhar automaticamente",
       "status": "active"
-    },
-    {
-      "category": "queue",
-      "id": "pr220-monitor",
-      "label": "#220 — fix(usuarios): modal de troca de senha mostra erros e envia como formulario",
-      "detail": "CI ok.",
-      "status": "queued"
     },
     {
       "category": "queue",
@@ -169,5 +162,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-02T14:00:52Z"
+  "updatedAt": "2027-01-02T14:13:00Z"
 }
