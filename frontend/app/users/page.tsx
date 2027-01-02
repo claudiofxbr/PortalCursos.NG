@@ -401,6 +401,8 @@ export default function UsersManagementPage() {
                         ) : users.map(user => {
                             const userLevel = getMaxLevel(user);
                             const canManage = opLevel >= ADMIN_LEVEL && (opLevel > userLevel || opLevel === 100) && user.username !== 'rootmaster' && user.username !== currentUser?.username;
+                            // Admin pode trocar a própria senha (com a senha atual); a hierarquia só limita terceiros.
+                            const canChangeOwnPassword = opLevel >= ADMIN_LEVEL && user.username !== 'rootmaster' && (canManage || user.username === currentUser?.username);
                             
                             return (
                                 <tr key={user.id} style={TR_STYLE}>
@@ -447,8 +449,8 @@ export default function UsersManagementPage() {
                                         <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
                                             <button
                                                 onClick={() => setPasswordTarget(user)}
-                                                disabled={!canManage}
-                                                style={{ ...ACTION_BTN, color: canManage ? 'var(--accent-text)' : 'var(--field-divider)' }}
+                                                disabled={!canChangeOwnPassword}
+                                                style={{ ...ACTION_BTN, color: canChangeOwnPassword ? 'var(--accent-text)' : 'var(--field-divider)' }}
                                             >SENHA</button>
                                             <button
                                                 onClick={() => setEmailTarget(user)}

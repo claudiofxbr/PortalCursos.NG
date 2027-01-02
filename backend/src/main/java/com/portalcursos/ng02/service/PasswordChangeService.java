@@ -35,7 +35,12 @@ public class PasswordChangeService {
         User target = userRepository.findById(targetId)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado."));
 
-        authorityService.validateAuthority(operator, target);
+        // Trocar a própria senha não passa pela hierarquia: a regra de nível só vale para alterar terceiros.
+        // A reautenticação pela senha atual continua obrigatória.
+        boolean proprioUsuario = target.getId().equals(operator.getId());
+        if (!proprioUsuario) {
+            authorityService.validateAuthority(operator, target);
+        }
 
         if (loginAttemptService.isOperatorBlocked(operator.getId())) {
             throw new BusinessException("Muitas tentativas de confirmação de senha. Aguarde 15 minutos.");
