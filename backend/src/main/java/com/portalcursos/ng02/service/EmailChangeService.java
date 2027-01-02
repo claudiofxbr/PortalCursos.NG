@@ -26,13 +26,15 @@ public class EmailChangeService {
     private final EmailChangeAuditRepository auditRepository;
     private final AuthorityHierarchyService authorityService;
     private final PasswordEncoder encoder;
+    private final LoginAttemptService loginAttemptService;
 
     /**
      * Troca o e-mail de um usuário. Exige a senha atual do operador, respeita a hierarquia,
      * checa conflitos antes de gravar, revoga as sessões do alvo e audita.
      * Se syncStudentEmail for true e houver aluno ativo vinculado, o e-mail do aluno também é trocado.
+     * noRollbackFor: a falha de senha atual precisa gravar o contador de tentativas mesmo lançando erro.
      */
-    @Transactional
+    @Transactional(noRollbackFor = BusinessException.class)
     public void changeEmail(User operator, Long targetId, String currentPassword,
                             String newEmail, boolean syncStudentEmail, String reason) {
         User target = userRepository.findById(targetId)
@@ -40,9 +42,14 @@ public class EmailChangeService {
 
         authorityService.validateAuthority(operator, target);
 
+        if (loginAttemptService.isOperatorBlocked(operator.getId())) {
+            throw new BusinessException("Muitas tentativas de confirmação de senha. Aguarde 15 minutos.");
+        }
         if (!encoder.matches(currentPassword, operator.getPassword())) {
+            loginAttemptService.operatorFailed(operator.getId());
             throw new BusinessException("Senha atual incorreta.");
         }
+        loginAttemptService.operatorSucceeded(operator.getId());
         if (newEmail.equalsIgnoreCase(target.getEmail())) {
             throw new BusinessException("O novo e-mail é igual ao atual.");
         }

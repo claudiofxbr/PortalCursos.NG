@@ -21,13 +21,15 @@ public class PasswordChangeService {
     private final PasswordChangeAuditRepository auditRepository;
     private final AuthorityHierarchyService authorityService;
     private final PasswordEncoder encoder;
+    private final LoginAttemptService loginAttemptService;
 
     /**
      * Troca a senha de um usuário. Exige a senha atual do operador (reautenticação),
      * respeita a hierarquia de níveis, revoga todas as sessões do alvo e registra auditoria
      * sem guardar a senha. Tudo na mesma transação: se a auditoria falhar, a troca é desfeita.
+     * noRollbackFor: a falha de senha atual precisa gravar o contador de tentativas mesmo lançando erro.
      */
-    @Transactional
+    @Transactional(noRollbackFor = BusinessException.class)
     public void changePassword(User operator, Long targetId, String currentPassword,
                                String newPassword, String reason) {
         User target = userRepository.findById(targetId)
@@ -35,9 +37,14 @@ public class PasswordChangeService {
 
         authorityService.validateAuthority(operator, target);
 
+        if (loginAttemptService.isOperatorBlocked(operator.getId())) {
+            throw new BusinessException("Muitas tentativas de confirmação de senha. Aguarde 15 minutos.");
+        }
         if (!encoder.matches(currentPassword, operator.getPassword())) {
+            loginAttemptService.operatorFailed(operator.getId());
             throw new BusinessException("Senha atual incorreta.");
         }
+        loginAttemptService.operatorSucceeded(operator.getId());
 
         target.setPassword(encoder.encode(newPassword));
         userRepository.save(target);

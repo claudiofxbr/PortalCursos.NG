@@ -147,6 +147,27 @@ class EmailChangeIntegrationTest {
     }
 
     @Test
+    void aposCincoSenhasAtuaisErradasTrocaDeEmailFicaBloqueada() {
+        User alvo = criarAlvo();
+        String antigo = alvo.getEmail();
+        User operador = operadorRoot();
+
+        for (int i = 0; i < 5; i++) {
+            assertThatThrownBy(() -> emailChangeService.changeEmail(operador, alvo.getId(), "senha-errada-123",
+                    "novo" + sufixo() + "@teste.invalid", false, "teste"))
+                    .isInstanceOf(BusinessException.class)
+                    .hasMessage("Senha atual incorreta.");
+        }
+
+        assertThatThrownBy(() -> emailChangeService.changeEmail(operador, alvo.getId(), ROOT_PASSWORD,
+                "novo" + sufixo() + "@teste.invalid", false, "teste"))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("Muitas tentativas de confirmação de senha. Aguarde 15 minutos.");
+
+        assertThat(userRepository.findById(alvo.getId()).orElseThrow().getEmail()).isEqualTo(antigo);
+    }
+
+    @Test
     void emailJaUsadoPorOutraContaEhRecusado() {
         User alvo = criarAlvo();
         User outro = criarAlvo();

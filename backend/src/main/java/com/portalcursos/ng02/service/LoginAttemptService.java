@@ -34,6 +34,26 @@ public class LoginAttemptService {
     @Autowired
     private LoginAttemptService self;
 
+    /**
+     * Limite de tentativas de confirmação de senha atual nas trocas de senha/e-mail pelo painel.
+     * Usa a mesma tabela, com chave "operador:<id>" (sem migração nova). Compartilhado entre as duas operações.
+     */
+    public boolean isOperatorBlocked(Long operatorId) {
+        return isBlocked(operatorKey(operatorId));
+    }
+
+    public void operatorFailed(Long operatorId) {
+        loginFailed(operatorKey(operatorId));
+    }
+
+    public void operatorSucceeded(Long operatorId) {
+        loginSucceeded(operatorKey(operatorId));
+    }
+
+    private static String operatorKey(Long operatorId) {
+        return "operador:" + operatorId;
+    }
+
     @Transactional
     public void loginSucceeded(String ip) {
         if (ip == null || ip.isBlank()) return;
