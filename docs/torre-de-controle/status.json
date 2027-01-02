@@ -44,6 +44,13 @@
     },
     {
       "category": "queue",
+      "id": "pr222-monitor",
+      "label": "#222 — fix(usuarios): admin consegue trocar a propria senha",
+      "detail": "CI ok.",
+      "status": "queued"
+    },
+    {
+      "category": "queue",
       "id": "pr213-monitor",
       "label": "#213 — docs: Torre geral (PortalCursos.NG + CVFacil.NG) e Torre exclusiva do PortalCursos.NG",
       "detail": "sem checks reportados ainda.",
@@ -162,5 +169,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-02T15:00:04Z"
+  "updatedAt": "2027-01-02T15:18:49Z"
 }
