@@ -67,8 +67,9 @@ Este arquivo complementa o `CLAUDE.md` global do usuário (`~/.claude/CLAUDE.md`
 
 ## Torre de Controle dos Processos
 
-- Painel ao vivo dos processos do PortalCursos.NG: **https://claude.ai/code/artifact/5571a2a0-087b-4ff3-9cbe-15d76b05564e** (artifact; doc `status/current` no banco do artifact, via `ArtifactData`).
-- **Processos do PortalCursos.NG e do CVFacil.NG** (decisão do usuário em 2026-10-09; os do CVFacil.NG levam o prefixo "CVFacil.NG — " no label). Processos automáticos/recorrentes (Dependabot, CI/CD, blue-green, etc.) ficam sempre visíveis.
+- **Torre geral** (PortalCursos.NG e CVFacil.NG): **https://claude.ai/code/artifact/5571a2a0-087b-4ff3-9cbe-15d76b05564e** (artifact; doc `status/current` no banco do artifact, via `ArtifactData`). Os processos do CVFacil.NG levam o prefixo "CVFacil.NG — " no label (decisão do usuário em 2026-10-09). Processos automáticos/recorrentes (Dependabot, CI/CD, blue-green, etc.) ficam sempre visíveis.
+- **Torre exclusiva do PortalCursos.NG** (artifact separado, banco próprio): **https://claude.ai/artifact/NaneS1emb3Avho2fJPgDEw** (doc `status/current` no banco deste artifact, via `db`). Recebe somente processos do PortalCursos.NG; nada do CVFacil.NG entra nela.
+- Todo PR aberto (PortalCursos.NG ou CVFacil.NG) entra na Torre geral. Só os do PortalCursos.NG também entram na Torre exclusiva.
 - **Rotina primordial (automática, sem intervenção manual):** todo processo concluído (categoria `done` ou status `done`, PR mergeado/fechado) é **removido** da Torre sempre; todo processo novo do CVFacil.NG (workflow, PR aberto, pendência) entra sozinho. Executada por rotina agendada na nuvem (de hora em hora); ao concluir qualquer trabalho manualmente, aplicar a mesma regra no ato.
 - Ao criar um processo automático novo (workflow, rotina, monitor), registrá-lo no painel no mesmo passo.
 - Escrever sempre a lista `processes` completa via `ArtifactData` action `set` — nunca `update` parcial (não faz merge dentro de arrays).
