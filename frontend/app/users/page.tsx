@@ -139,6 +139,9 @@ export default function UsersManagementPage() {
     const [passwordForm, setPasswordForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '', reason: '' });
     // Erros do modal ficam dentro do modal: o banner do topo fica atrás do overlay e não seria visto.
     const [passwordError, setPasswordError] = useState<string | null>(null);
+    const [emailTarget, setEmailTarget] = useState<User | null>(null);
+    const [emailForm, setEmailForm] = useState({ currentPassword: '', newEmail: '', confirmEmail: '', reason: '', syncStudentEmail: false });
+    const [emailError, setEmailError] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
@@ -257,6 +260,58 @@ export default function UsersManagementPage() {
         setPasswordTarget(null);
         setPasswordError(null);
         setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '', reason: '' });
+    };
+
+    const closeEmailModal = () => {
+        setEmailTarget(null);
+        setEmailError(null);
+        setEmailForm({ currentPassword: '', newEmail: '', confirmEmail: '', reason: '', syncStudentEmail: false });
+    };
+
+    const handleChangeEmail = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!emailTarget || submitting) return;
+        setEmailError(null);
+
+        const novo = emailForm.newEmail.trim();
+        if (!emailForm.currentPassword) {
+            setEmailError('Informe a sua senha atual.');
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novo) || novo.length > 100) {
+            setEmailError('Informe um e-mail válido de até 100 caracteres.');
+            return;
+        }
+        if (novo.toLowerCase() !== emailForm.confirmEmail.trim().toLowerCase()) {
+            setEmailError('A confirmação não confere com o novo e-mail.');
+            return;
+        }
+        if (novo.toLowerCase() === emailTarget.email.toLowerCase()) {
+            setEmailError('O novo e-mail é igual ao atual.');
+            return;
+        }
+        if (!emailForm.reason.trim()) {
+            setEmailError('Informe o motivo da troca.');
+            return;
+        }
+
+        setSubmitting(true);
+        try {
+            await api.put(`v1/users/${emailTarget.id}/email`, {
+                currentPassword: emailForm.currentPassword,
+                newEmail: novo,
+                syncStudentEmail: emailForm.syncStudentEmail,
+                reason: emailForm.reason.trim(),
+            });
+            closeEmailModal();
+            setSuccess('📧 E-mail alterado. As sessões do usuário foram encerradas.');
+            loadUsers();
+        } catch (eCaught: unknown) {
+            const err = asHttpError(eCaught);
+            setEmailError(err?.response?.data?.message || 'Não foi possível alterar o e-mail. Tente novamente.');
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     const handleChangePassword = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -396,6 +451,11 @@ export default function UsersManagementPage() {
                                                 style={{ ...ACTION_BTN, color: canManage ? 'var(--accent-text)' : 'var(--field-divider)' }}
                                             >SENHA</button>
                                             <button
+                                                onClick={() => setEmailTarget(user)}
+                                                disabled={!canManage}
+                                                style={{ ...ACTION_BTN, color: canManage ? 'var(--accent-text)' : 'var(--field-divider)' }}
+                                            >E-MAIL</button>
+                                            <button
                                                 onClick={() => { setEditingUser(user); setNewRoles(user.roles.map((r: RoleLike) => roleName(r).replace('ROLE_', ''))); }}
                                                 disabled={!canManage}
                                                 style={{ ...ACTION_BTN, color: canManage ? 'var(--accent-text)' : 'var(--field-divider)' }}
@@ -461,6 +521,64 @@ export default function UsersManagementPage() {
                                 <button type="submit" disabled={submitting} style={{ ...MODAL_BTN, background: 'var(--secondary-color)', color: '#000', fontWeight: 900 }}>
                                     {submitting ? 'ATIVANDO...' : 'ATUALIZAR GOVERNANÇA'}
                                 </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Email Modal */}
+            {emailTarget && (
+                <div style={MODAL_OVERLAY}>
+                    <div style={{ ...GLASS_SECTION, width: '90%', maxWidth: '420px', background: '#080808' }}>
+                        <h2 style={{ fontSize: '1.4rem', fontWeight: 900, marginBottom: '0.5rem' }}>TROCAR E-MAIL</h2>
+                        <p style={{ opacity: 0.4, fontSize: '0.8rem', marginBottom: '0.5rem' }}>Usuário: {emailTarget.username}</p>
+                        <p style={{ opacity: 0.6, fontSize: '0.8rem', marginBottom: '1.5rem' }}>E-mail atual: {emailTarget.email}</p>
+
+                        <form onSubmit={handleChangeEmail} autoComplete="off">
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label htmlFor="em-current" style={LABEL_STYLE}>Sua senha atual</label>
+                                <input id="em-current" name="currentPassword" type="password" autoComplete="current-password" style={SELECT_STYLE}
+                                    value={emailForm.currentPassword}
+                                    onChange={e => setEmailForm({ ...emailForm, currentPassword: e.target.value })} />
+                            </div>
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label htmlFor="em-new" style={LABEL_STYLE}>Novo e-mail</label>
+                                <input id="em-new" name="newEmail" type="email" autoComplete="off" maxLength={100} style={SELECT_STYLE}
+                                    value={emailForm.newEmail}
+                                    onChange={e => setEmailForm({ ...emailForm, newEmail: e.target.value })} />
+                            </div>
+                            <div style={{ marginBottom: '1rem' }}>
+                                <label htmlFor="em-confirm" style={LABEL_STYLE}>Confirmar novo e-mail</label>
+                                <input id="em-confirm" name="confirmEmail" type="email" autoComplete="off" maxLength={100} style={SELECT_STYLE}
+                                    value={emailForm.confirmEmail}
+                                    onChange={e => setEmailForm({ ...emailForm, confirmEmail: e.target.value })} />
+                            </div>
+                            <label style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.8rem', marginBottom: '1rem', cursor: 'pointer' }}>
+                                <input type="checkbox" name="syncStudentEmail" checked={emailForm.syncStudentEmail}
+                                    onChange={e => setEmailForm({ ...emailForm, syncStudentEmail: e.target.checked })} />
+                                Aplicar também ao cadastro de aluno vinculado (se houver)
+                            </label>
+                            <div style={{ marginBottom: '1.5rem' }}>
+                                <label htmlFor="em-reason" style={LABEL_STYLE}>Motivo da troca</label>
+                                <input id="em-reason" name="reason" type="text" maxLength={200} autoComplete="off" style={SELECT_STYLE}
+                                    value={emailForm.reason}
+                                    onChange={e => setEmailForm({ ...emailForm, reason: e.target.value })} />
+                            </div>
+
+                            {emailError && (
+                                <div role="alert" style={{ background: '#300', color: '#f88', padding: '0.9rem', borderRadius: '10px', border: '1px solid #600', marginBottom: '1.2rem', fontSize: '0.85rem' }}>
+                                    {emailError}
+                                </div>
+                            )}
+
+                            <div style={{ display: 'flex', gap: '10px' }}>
+                                <button type="button" onClick={closeEmailModal} style={{ ...MODAL_BTN, padding: '0.8rem', fontSize: '0.8rem' }}>CANCELAR</button>
+                                <button
+                                    type="submit"
+                                    disabled={submitting}
+                                    style={{ ...MODAL_BTN, padding: '0.8rem', fontSize: '0.8rem', background: 'var(--secondary-color)', color: '#000', fontWeight: 900 }}
+                                >{submitting ? 'ALTERANDO...' : 'CONFIRMAR'}</button>
                             </div>
                         </form>
                     </div>

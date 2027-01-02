@@ -104,6 +104,27 @@ class PasswordChangeIntegrationTest {
     }
 
     @Test
+    void aposCincoSenhasAtuaisErradasOperadorFicaBloqueadoMesmoComSenhaCorreta() {
+        User alvo = criarAlvo("SenhaInicial123!");
+        User operador = operadorRoot();
+
+        for (int i = 0; i < 5; i++) {
+            assertThatThrownBy(() -> passwordChangeService.changePassword(operador, alvo.getId(),
+                    "senha-errada-123", "NovaSenhaSegura123!", "teste"))
+                    .isInstanceOf(BusinessException.class)
+                    .hasMessage("Senha atual incorreta.");
+        }
+
+        assertThatThrownBy(() -> passwordChangeService.changePassword(operador, alvo.getId(),
+                ROOT_PASSWORD, "NovaSenhaSegura123!", "teste"))
+                .isInstanceOf(BusinessException.class)
+                .hasMessage("Muitas tentativas de confirmação de senha. Aguarde 15 minutos.");
+
+        User recarregado = userRepository.findById(alvo.getId()).orElseThrow();
+        assertThat(encoder.matches("SenhaInicial123!", recarregado.getPassword())).isTrue();
+    }
+
+    @Test
     void senhaAtualErradaNaoAlteraSenhaNemGravaAuditoria() {
         User alvo = criarAlvo("SenhaInicial123!");
         long auditoriasAntes = auditRepository.count();
