@@ -18,14 +18,14 @@
       "category": "auto",
       "id": "auto-auto-update-pr-branches",
       "label": "Auto-update PR branches",
-      "detail": "último run em main: success (commit bc85982)",
+      "detail": "último run em main: success (commit 59a9ce3)",
       "status": "active"
     },
     {
       "category": "auto",
       "id": "auto-cicd-portalcursosng",
       "label": "CI/CD PortalCursos.NG",
-      "detail": "último run em main: success (commit bc85982)",
+      "detail": "último run em main: success (commit 59a9ce3)",
       "status": "active"
     },
     {
@@ -102,7 +102,7 @@
       "category": "queue",
       "id": "pr200-monitor",
       "label": "#200 — chore(deps): Bump eclipse-temurin from 21-jre-alpine to 24-jre-alpine in /backend",
-      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "detail": "CONFLITANTE com main. CI com falha — requer investigação antes de mesclar.",
       "status": "queued"
     },
     {
@@ -116,7 +116,7 @@
       "category": "queue",
       "id": "pr193-monitor",
       "label": "#193 — chore(deps): Bump follow-redirects from 1.16.1 to 1.16.2 in /frontend",
-      "detail": "CI ok.",
+      "detail": "CONFLITANTE com main. CI ok.",
       "status": "queued"
     },
     {
@@ -158,9 +158,9 @@
       "category": "queue",
       "id": "pr103-monitor",
       "label": "#103 — docs: registrar painel Multi-Agentes CVFacil.NG na Torre Multi-Agentes",
-      "detail": "CI ok.",
+      "detail": "CONFLITANTE com main. CI ok.",
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-02T13:45:40Z"
+  "updatedAt": "2027-01-02T13:49:29Z"
 }
