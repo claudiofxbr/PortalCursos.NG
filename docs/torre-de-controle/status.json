@@ -18,14 +18,14 @@
       "category": "auto",
       "id": "auto-auto-update-pr-branches",
       "label": "Auto-update PR branches",
-      "detail": "último run em main: success (commit b79bd90)",
+      "detail": "último run em main: success (commit 83cc0a1)",
       "status": "active"
     },
     {
       "category": "auto",
       "id": "auto-cicd-portalcursosng",
       "label": "CI/CD PortalCursos.NG",
-      "detail": "último run em main: success (commit b79bd90)",
+      "detail": "último run em main: success (commit 83cc0a1)",
       "status": "active"
     },
     {
@@ -41,13 +41,6 @@
       "label": "Dependabot",
       "detail": "checagem semanal (maven, npm) — não é um workflow do Actions, sem execução/conclusion para acompanhar automaticamente",
       "status": "active"
-    },
-    {
-      "category": "queue",
-      "id": "pr217-monitor",
-      "label": "#217 — test(auth): remove credencial em texto claro do teste de login",
-      "detail": "CI ok.",
-      "status": "queued"
     },
     {
       "category": "queue",
@@ -169,5 +162,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-02T12:31:33Z"
+  "updatedAt": "2027-01-02T12:37:29Z"
 }
