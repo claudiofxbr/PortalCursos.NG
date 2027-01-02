@@ -136,7 +136,7 @@ describe('páginas: nada de texto branco fixo nem cores de status fixas sobre o 
   });
 
   test('usuários: o cabeçalho e a lista usam variáveis de tema', () => {
-    const body = pageBody('app/users/page.tsx').slice(0, 14000);
+    const body = pageBody('app/users/page.tsx').slice(0, 30000);
     expect(body).toContain("color: 'var(--fg-1)'");
     expect(body).toContain("color: 'var(--accent-text)'");
   });

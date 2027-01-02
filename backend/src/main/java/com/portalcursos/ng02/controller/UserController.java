@@ -2,6 +2,8 @@ package com.portalcursos.ng02.controller;
 
 import com.portalcursos.ng02.model.User;
 import com.portalcursos.ng02.service.AuthorityHierarchyService;
+import com.portalcursos.ng02.dto.EmailChangeRequest;
+import com.portalcursos.ng02.service.EmailChangeService;
 import com.portalcursos.ng02.service.LoginAttemptService;
 import com.portalcursos.ng02.service.PasswordChangeService;
 import com.portalcursos.ng02.service.StorageService;
@@ -27,6 +29,7 @@ public class UserController {
     private final StorageService storageService;
     private final LoginAttemptRepository loginAttemptRepository;
     private final PasswordChangeService passwordChangeService;
+    private final EmailChangeService emailChangeService;
     private final AuthorityHierarchyService authorityService;
 
     @GetMapping
@@ -78,6 +81,16 @@ public class UserController {
         User operator = authorityService.getCurrentUser();
         passwordChangeService.changePassword(operator, id, body.currentPassword(), body.newPassword(), body.reason());
         return ResponseEntity.ok(new MessageResponse("Senha alterada. As sessões do usuário foram encerradas."));
+    }
+
+    // Troca de e-mail pelo painel. Exige a senha atual do operador, respeita a hierarquia e revoga as sessões do alvo.
+    @PutMapping("/{id}/email")
+    @PreAuthorize("hasAnyRole('ROOT_MASTER', 'ADMIN')")
+    public ResponseEntity<?> changeEmail(@PathVariable Long id, @Valid @RequestBody EmailChangeRequest body) {
+        User operator = authorityService.getCurrentUser();
+        emailChangeService.changeEmail(operator, id, body.currentPassword(), body.newEmail().trim(),
+                body.syncStudentEmail(), body.reason());
+        return ResponseEntity.ok(new MessageResponse("E-mail alterado. As sessões do usuário foram encerradas."));
     }
 
     @DeleteMapping("/{id}")
