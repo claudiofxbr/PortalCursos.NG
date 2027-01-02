@@ -2,7 +2,12 @@ package com.portalcursos.ng02;
 
 import com.portalcursos.ng02.exception.BusinessException;
 import com.portalcursos.ng02.model.PasswordChangeAudit;
+import com.portalcursos.ng02.model.Role;
 import com.portalcursos.ng02.model.User;
+import com.portalcursos.ng02.repository.RoleRepository;
+import org.springframework.security.access.AccessDeniedException;
+import java.util.HashSet;
+import java.util.Set;
 import com.portalcursos.ng02.model.UserSession;
 import com.portalcursos.ng02.repository.PasswordChangeAuditRepository;
 import com.portalcursos.ng02.repository.UserRepository;
@@ -61,6 +66,7 @@ class PasswordChangeIntegrationTest {
     @Autowired private UserRepository userRepository;
     @Autowired private UserSessionRepository userSessionRepository;
     @Autowired private PasswordChangeAuditRepository auditRepository;
+    @Autowired private RoleRepository roleRepository;
     @Autowired private PasswordEncoder encoder;
 
     private User criarAlvo(String senhaInicial) {
@@ -101,6 +107,48 @@ class PasswordChangeIntegrationTest {
         assertThat(registro.getOperatorUsername()).isEqualTo("rootmaster");
         assertThat(registro.getTargetUsername()).isEqualTo(alvo.getUsername());
         assertThat(registro.getCreatedAt()).isNotNull();
+    }
+
+    @Test
+    void adminTrocaAPropriaSenhaComSenhaAtualCorreta() {
+        Role roleAdmin = roleRepository.findByName(Role.ERole.ROLE_ADMIN).orElseThrow();
+        String s = String.valueOf(System.nanoTime());
+        User admin = userRepository.save(User.builder()
+                .username("admin-proprio-" + s)
+                .email("admin" + s + "@teste.invalid")
+                .password(encoder.encode("SenhaAtualAdmin123!"))
+                .roles(new HashSet<>(Set.of(roleAdmin)))
+                .build());
+
+        passwordChangeService.changePassword(admin, admin.getId(),
+                "SenhaAtualAdmin123!", "NovaSenhaAdmin123!", "Troca pessoal");
+
+        User recarregado = userRepository.findById(admin.getId()).orElseThrow();
+        assertThat(encoder.matches("NovaSenhaAdmin123!", recarregado.getPassword())).isTrue();
+        assertThat(auditRepository.findAll()).anyMatch(a -> admin.getId().equals(a.getTargetUserId())
+                && "admin-proprio-".concat(s).equals(a.getOperatorUsername()));
+    }
+
+    @Test
+    void adminNaoTrocaSenhaDeOutroAdminDeMesmoNivel() {
+        Role roleAdmin = roleRepository.findByName(Role.ERole.ROLE_ADMIN).orElseThrow();
+        String s = String.valueOf(System.nanoTime());
+        User operador = userRepository.save(User.builder()
+                .username("op-admin-" + s)
+                .email("op" + s + "@teste.invalid")
+                .password(encoder.encode("SenhaAtualAdmin123!"))
+                .roles(new HashSet<>(Set.of(roleAdmin)))
+                .build());
+        User outro = userRepository.save(User.builder()
+                .username("outro-admin-" + s)
+                .email("outro" + s + "@teste.invalid")
+                .password(encoder.encode("SenhaOutra123!"))
+                .roles(new HashSet<>(Set.of(roleAdmin)))
+                .build());
+
+        assertThatThrownBy(() -> passwordChangeService.changePassword(operador, outro.getId(),
+                "SenhaAtualAdmin123!", "NovaSenhaAdmin123!", "teste"))
+                .isInstanceOf(AccessDeniedException.class);
     }
 
     @Test
