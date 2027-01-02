@@ -4,10 +4,10 @@
 -- ==========================================================
 
 -- 1. RESTAURAÇÃO DE SEGURANÇA (ROOTMASTER)
--- Define a senha do rootmaster para: qzWX312#!@
+-- Define a senha do rootmaster para: <SENHA_REMOVIDA>
 -- Este hash é robusto (BCrypt cost 12)
 UPDATE users 
-SET password = '$2a$12$52.S5lgBkOdRSBkGHRByIu43Lxq7c13FTjuwhE7dZemPDs.ck73D.',
+SET password = '<HASH_REMOVIDO>',
     active = true
 WHERE username = 'rootmaster';
 
@@ -25,6 +25,6 @@ SELECT id, full_name, position, active FROM staff_members;
 -- INSTRUÇÕES:
 -- 1. Cole este script no Console SQL do Neon.
 -- 2. Execute.
--- 3. Tente o login com rootmaster / qzWX312#!@.
+-- 3. Tente o login com rootmaster / <SENHA_REMOVIDA>.
 -- 4. Tente realizar o cadastro do Cláudio novamente via interface.
 -- ==========================================================
