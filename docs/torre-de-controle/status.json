@@ -18,14 +18,14 @@
       "category": "auto",
       "id": "auto-auto-update-pr-branches",
       "label": "Auto-update PR branches",
-      "detail": "último run em main: success (commit 83cc0a1)",
+      "detail": "último run em main: success (commit bc85982)",
       "status": "active"
     },
     {
       "category": "auto",
       "id": "auto-cicd-portalcursosng",
       "label": "CI/CD PortalCursos.NG",
-      "detail": "último run em main: success (commit 83cc0a1)",
+      "detail": "último run em main: success (commit bc85982)",
       "status": "active"
     },
     {
@@ -44,16 +44,9 @@
     },
     {
       "category": "queue",
-      "id": "pr218-monitor",
-      "label": "#218 — chore(legacy): remove senha e hash do rootmaster dos SQLs legados",
-      "detail": "CI ok.",
-      "status": "queued"
-    },
-    {
-      "category": "queue",
       "id": "pr213-monitor",
       "label": "#213 — docs: Torre geral (PortalCursos.NG + CVFacil.NG) e Torre exclusiva do PortalCursos.NG",
-      "detail": "CI com falha — requer investigação antes de mesclar.",
+      "detail": "sem checks reportados ainda.",
       "status": "queued"
     },
     {
@@ -169,5 +162,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-02T12:50:43Z"
+  "updatedAt": "2027-01-02T12:55:38Z"
 }
