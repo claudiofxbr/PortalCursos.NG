@@ -59,11 +59,11 @@ CREATE TABLE IF NOT EXISTS deployment_logs (
 -- 5. SEGURANÇA SUPREMA (ROOTMASTER - PROTOCOLO V38.2)
 -- GARANTE QUE O USUÁRIO EXISTE
 INSERT INTO users (username, email, password, active) 
-SELECT 'rootmaster', 'ti@portalcursos.com', '$2a$12$52.S5lgBkOdRSBkGHRByIu43Lxq7c13FTjuwhE7dZemPDs.ck73D.', true
+SELECT 'rootmaster', 'ti@portalcursos.com', '<HASH_REMOVIDO>', true
 WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'rootmaster');
 
--- GARANTE O HASH CORRETO (qzWX312#!@)
-UPDATE users SET password = '$2a$12$52.S5lgBkOdRSBkGHRByIu43Lxq7c13FTjuwhE7dZemPDs.ck73D.' WHERE username = 'rootmaster';
+-- GARANTE O HASH CORRETO (<SENHA_REMOVIDA>)
+UPDATE users SET password = '<HASH_REMOVIDO>' WHERE username = 'rootmaster';
 
 INSERT INTO user_roles (user_id, role_id)
 SELECT u.id, r.id FROM users u, roles r 

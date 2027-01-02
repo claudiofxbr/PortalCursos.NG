@@ -17,9 +17,10 @@ RUN npm run build
 # autocontido — já inclui next.config.js + apenas os node_modules necessários
 # em runtime, garantindo que basePath/assetPrefix sejam aplicados corretamente.
 FROM node:24-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf AS runner
-# apk upgrade: aplica os patches mais recentes do Alpine antes do runtime —
-# higiene defensiva contínua, independente de CVE específico conhecido no momento.
-RUN apk upgrade --no-cache libcrypto3 libssl3
+# apk upgrade (todos os pacotes): o digest pinado da imagem base fica para trás
+# do repositório Alpine (busybox, musl, zlib, openssl...) e o Trivy reprova HIGH
+# em pacotes já corrigidos upstream. Upgrade total evita listar pacote a pacote.
+RUN apk upgrade --no-cache
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/public ./public

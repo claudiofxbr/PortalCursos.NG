@@ -11,11 +11,11 @@ RUN mvn clean package -DskipTests
 
 # JDK 21 no runtime = o mesmo do build e do CI (deploy.yml); evita rodar em producao uma versao nunca testada.
 FROM eclipse-temurin:21-jre-alpine@sha256:b48e02e0ea88d7bfb305335df94923bdef394905f4147dccd52e873cf17b1088
-# apk upgrade: a imagem base ainda nao incorporou patches do Alpine upstream
-# para libexpat (CVE-2026-56131/56407/56408), p11-kit/p11-kit-trust
-# (CVE-2026-2100), libssl3/libcrypto3 (CVE-2026-14456) e sqlite-libs
-# (CVE-2026-11822/11824) e brotli-libs (CVE-2026-111497) — corrigidas aqui em vez de esperar nova build do Temurin.
-RUN apk add --no-cache wget && apk upgrade --no-cache libexpat p11-kit p11-kit-trust libssl3 libcrypto3 sqlite-libs brotli-libs && addgroup -S app && adduser -S app -G app
+# apk upgrade (todos os pacotes): o digest pinado da imagem base fica para tras do
+# repositorio Alpine (busybox/ssl_client, libfontenc, libexpat, libssl3, sqlite-libs...)
+# e o Trivy reprova HIGH em pacotes ja corrigidos upstream. Listar pacote a pacote
+# quebrava a cada novo CVE; o upgrade total e o mesmo padrao do frontend.
+RUN apk add --no-cache wget && apk upgrade --no-cache && addgroup -S app && adduser -S app -G app
 WORKDIR /app
 COPY --from=build --chown=app:app /app/target/portalcursos-backend.jar app.jar
 # Volume nomeado novo montado em /app/uploads herda dono root do diretório

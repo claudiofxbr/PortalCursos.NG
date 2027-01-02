@@ -37,11 +37,11 @@ describe('SignInPage', () => {
     render(<SignInPage />);
 
     await user.type(screen.getByPlaceholderText('admin'), 'admin');
-    await user.type(screen.getByPlaceholderText('••••••••'), 'qzWX312#!@');
+    await user.type(screen.getByPlaceholderText('••••••••'), 'senha-ficticia-de-teste');
     await user.click(screen.getByRole('button', { name: /entrar no sistema/i }));
 
     await waitFor(() => {
-      expect(postMock).toHaveBeenCalledWith('auth/signin', { username: 'admin', password: 'qzWX312#!@' });
+      expect(postMock).toHaveBeenCalledWith('auth/signin', { username: 'admin', password: 'senha-ficticia-de-teste' });
     });
     expect(loginSuccessMock).toHaveBeenCalledWith(expect.objectContaining({ username: 'admin' }));
     expect(screen.getByText('Acesso Autorizado')).toBeInTheDocument();
@@ -85,7 +85,7 @@ describe('SignInPage', () => {
     render(<SignInPage />);
 
     await user.type(screen.getByPlaceholderText('admin'), 'admin');
-    await user.type(screen.getByPlaceholderText('••••••••'), 'qzWX312#!@');
+    await user.type(screen.getByPlaceholderText('••••••••'), 'senha-ficticia-de-teste');
     await user.click(screen.getByRole('button', { name: /entrar no sistema/i }));
 
     expect(screen.getByRole('button', { name: /validando credenciais/i })).toBeDisabled();
