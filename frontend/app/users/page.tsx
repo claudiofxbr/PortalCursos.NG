@@ -135,6 +135,8 @@ export default function UsersManagementPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
     const [editingUser, setEditingUser] = useState<User | null>(null);
+    const [passwordTarget, setPasswordTarget] = useState<User | null>(null);
+    const [passwordForm, setPasswordForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '', reason: '' });
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
@@ -249,6 +251,42 @@ export default function UsersManagementPage() {
         }
     };
 
+    const closePasswordModal = () => {
+        setPasswordTarget(null);
+        setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '', reason: '' });
+    };
+
+    const handleChangePassword = async () => {
+        if (!passwordTarget) return;
+        if (passwordForm.newPassword.length < 12) {
+            setError('A nova senha deve ter pelo menos 12 caracteres.');
+            return;
+        }
+        if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+            setError('A confirmação não confere com a nova senha.');
+            return;
+        }
+        if (!passwordForm.reason.trim()) {
+            setError('Informe o motivo da troca.');
+            return;
+        }
+        setSubmitting(true);
+        try {
+            await api.put(`v1/users/${passwordTarget.id}/password`, {
+                currentPassword: passwordForm.currentPassword,
+                newPassword: passwordForm.newPassword,
+                reason: passwordForm.reason.trim(),
+            });
+            setSuccess('🔐 Senha alterada. As sessões do usuário foram encerradas.');
+            closePasswordModal();
+        } catch (eCaught: unknown) {
+            const e = asHttpError(eCaught);
+            setError(e?.response?.data?.message || 'Erro ao alterar a senha.');
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
     if (!isMounted) return null;
 
     const opLevel = getMaxLevel(currentUser);
@@ -341,7 +379,12 @@ export default function UsersManagementPage() {
                                     </td>
                                     <td style={{ padding: '1.5rem', textAlign: 'right' }}>
                                         <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
-                                            <button 
+                                            <button
+                                                onClick={() => setPasswordTarget(user)}
+                                                disabled={!canManage}
+                                                style={{ ...ACTION_BTN, color: canManage ? 'var(--accent-text)' : 'var(--field-divider)' }}
+                                            >SENHA</button>
+                                            <button
                                                 onClick={() => { setEditingUser(user); setNewRoles(user.roles.map((r: RoleLike) => roleName(r).replace('ROLE_', ''))); }}
                                                 disabled={!canManage}
                                                 style={{ ...ACTION_BTN, color: canManage ? 'var(--accent-text)' : 'var(--field-divider)' }}
@@ -409,6 +452,49 @@ export default function UsersManagementPage() {
                                 </button>
                             </div>
                         </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Password Modal */}
+            {passwordTarget && (
+                <div style={MODAL_OVERLAY}>
+                    <div style={{ ...GLASS_SECTION, width: '90%', maxWidth: '420px', background: '#080808' }}>
+                        <h2 style={{ fontSize: '1.4rem', fontWeight: 900, marginBottom: '0.5rem' }}>TROCAR SENHA</h2>
+                        <p style={{ opacity: 0.4, fontSize: '0.8rem', marginBottom: '1.5rem' }}>Usuário: {passwordTarget.username}</p>
+
+                        <div style={{ marginBottom: '1rem' }}>
+                            <label style={LABEL_STYLE}>Sua senha atual</label>
+                            <input type="password" autoComplete="current-password" style={SELECT_STYLE}
+                                value={passwordForm.currentPassword}
+                                onChange={e => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })} />
+                        </div>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <label style={LABEL_STYLE}>Nova senha (mínimo 12 caracteres)</label>
+                            <input type="password" autoComplete="new-password" style={SELECT_STYLE}
+                                value={passwordForm.newPassword}
+                                onChange={e => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} />
+                        </div>
+                        <div style={{ marginBottom: '1rem' }}>
+                            <label style={LABEL_STYLE}>Confirmar nova senha</label>
+                            <input type="password" autoComplete="new-password" style={SELECT_STYLE}
+                                value={passwordForm.confirmPassword}
+                                onChange={e => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })} />
+                        </div>
+                        <div style={{ marginBottom: '1.5rem' }}>
+                            <label style={LABEL_STYLE}>Motivo da troca</label>
+                            <input type="text" maxLength={200} style={SELECT_STYLE}
+                                value={passwordForm.reason}
+                                onChange={e => setPasswordForm({ ...passwordForm, reason: e.target.value })} />
+                        </div>
+                        <div style={{ display: 'flex', gap: '10px' }}>
+                            <button onClick={closePasswordModal} style={{ ...MODAL_BTN, padding: '0.8rem', fontSize: '0.8rem' }}>CANCELAR</button>
+                            <button
+                                onClick={handleChangePassword}
+                                disabled={submitting}
+                                style={{ ...MODAL_BTN, padding: '0.8rem', fontSize: '0.8rem', background: 'var(--secondary-color)', color: '#000', fontWeight: 900 }}
+                            >CONFIRMAR</button>
+                        </div>
                     </div>
                 </div>
             )}
