@@ -18,14 +18,14 @@
       "category": "auto",
       "id": "auto-auto-update-pr-branches",
       "label": "Auto-update PR branches",
-      "detail": "último run em main: success (commit d1f56aa)",
+      "detail": "último run em main: success (commit 445ce01)",
       "status": "active"
     },
     {
       "category": "auto",
       "id": "auto-cicd-portalcursosng",
       "label": "CI/CD PortalCursos.NG",
-      "detail": "último run em main: success (commit d1f56aa)",
+      "detail": "último run em main: success (commit 445ce01)",
       "status": "active"
     },
     {
@@ -41,13 +41,6 @@
       "label": "Dependabot",
       "detail": "checagem semanal (maven, npm) — não é um workflow do Actions, sem execução/conclusion para acompanhar automaticamente",
       "status": "active"
-    },
-    {
-      "category": "queue",
-      "id": "pr224-monitor",
-      "label": "#224 — feat(auth): duracao do bloqueio de login configuravel",
-      "detail": "CI ok.",
-      "status": "queued"
     },
     {
       "category": "queue",
@@ -169,5 +162,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-02T16:42:49Z"
+  "updatedAt": "2027-01-02T16:56:05Z"
 }
