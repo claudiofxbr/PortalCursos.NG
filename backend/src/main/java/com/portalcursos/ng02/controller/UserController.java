@@ -1,11 +1,15 @@
 package com.portalcursos.ng02.controller;
 
 import com.portalcursos.ng02.model.User;
+import com.portalcursos.ng02.service.AuthorityHierarchyService;
 import com.portalcursos.ng02.service.LoginAttemptService;
+import com.portalcursos.ng02.service.PasswordChangeService;
 import com.portalcursos.ng02.service.StorageService;
 import com.portalcursos.ng02.service.UserService;
 import com.portalcursos.ng02.dto.MessageResponse;
+import com.portalcursos.ng02.dto.PasswordChangeRequest;
 import com.portalcursos.ng02.repository.LoginAttemptRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -22,6 +26,8 @@ public class UserController {
     private final UserService userService;
     private final StorageService storageService;
     private final LoginAttemptRepository loginAttemptRepository;
+    private final PasswordChangeService passwordChangeService;
+    private final AuthorityHierarchyService authorityService;
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ROOT_MASTER', 'ADMIN', 'COORDENADOR', 'SECRETARIA')")
@@ -62,6 +68,16 @@ public class UserController {
     @PreAuthorize("hasAnyRole('ROOT_MASTER', 'ADMIN')")
     public ResponseEntity<?> updateUserRoles(@PathVariable Long id, @RequestBody Set<String> roles) {
         return ResponseEntity.ok(userService.updateUserRoles(id, roles));
+    }
+
+    // Troca de senha pelo painel administrativo. Exige a senha atual do operador, respeita a hierarquia
+    // e revoga as sessões do alvo. Não há endpoint que devolva a senha ou o hash.
+    @PutMapping("/{id}/password")
+    @PreAuthorize("hasAnyRole('ROOT_MASTER', 'ADMIN')")
+    public ResponseEntity<?> changePassword(@PathVariable Long id, @Valid @RequestBody PasswordChangeRequest body) {
+        User operator = authorityService.getCurrentUser();
+        passwordChangeService.changePassword(operator, id, body.currentPassword(), body.newPassword(), body.reason());
+        return ResponseEntity.ok(new MessageResponse("Senha alterada. As sessões do usuário foram encerradas."));
     }
 
     @DeleteMapping("/{id}")
