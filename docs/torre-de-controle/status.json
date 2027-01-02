@@ -18,14 +18,14 @@
       "category": "auto",
       "id": "auto-auto-update-pr-branches",
       "label": "Auto-update PR branches",
-      "detail": "último run em main: success (commit 69edab1)",
+      "detail": "último run em main: success (commit 3caaff7)",
       "status": "active"
     },
     {
       "category": "auto",
       "id": "auto-cicd-portalcursosng",
       "label": "CI/CD PortalCursos.NG",
-      "detail": "último run em main: success (commit 69edab1)",
+      "detail": "último run em main: success (commit 3caaff7)",
       "status": "active"
     },
     {
@@ -41,13 +41,6 @@
       "label": "Dependabot",
       "detail": "checagem semanal (maven, npm) — não é um workflow do Actions, sem execução/conclusion para acompanhar automaticamente",
       "status": "active"
-    },
-    {
-      "category": "queue",
-      "id": "pr221-monitor",
-      "label": "#221 — feat(usuarios): troca de e-mail pelo painel de governanca",
-      "detail": "CI ok.",
-      "status": "queued"
     },
     {
       "category": "queue",
@@ -169,5 +162,5 @@
       "status": "queued"
     }
   ],
-  "updatedAt": "2027-01-02T14:54:46Z"
+  "updatedAt": "2027-01-02T15:00:04Z"
 }
